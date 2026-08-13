@@ -43,7 +43,7 @@ jobs:
       # Checkout
       # --------------------------------------------------
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       # --------------------------------------------------
       # Linux dependencies
@@ -52,30 +52,23 @@ jobs:
         if: matrix.platform == 'ubuntu-22.04'
         run: |
           sudo apt-get update
-
           sudo apt-get install -y \
             libwebkit2gtk-4.1-dev \
             libappindicator3-dev \
             librsvg2-dev \
-            libssl-dev \
-            pkg-config \
-            patchelf \
-            xdg-utils
+            patchelf
 
       # --------------------------------------------------
       # Node.js
       # --------------------------------------------------
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v4
         with:
           node-version: "20"
           cache: "npm"
 
       # --------------------------------------------------
       # Rust
-      #
-      # Windows / Linux 使用 Runner 默认 target。
-      # macOS 同时安装 ARM64 + Intel target。
       # --------------------------------------------------
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -93,33 +86,18 @@ jobs:
 
       # --------------------------------------------------
       # Frontend dependencies
-      #
-      # package-lock.json 必须提交到仓库。
-      # npm ci 确保 CI 使用锁定后的依赖版本。
       # --------------------------------------------------
       - name: Install frontend dependencies
         run: npm ci
 
       # --------------------------------------------------
-      # 打印 Tauri / Rust / Node 环境
-      # 出错时方便直接定位版本和平台问题
+      # Environment info
       # --------------------------------------------------
       - name: Tauri environment info
         run: npm run tauri info
 
       # --------------------------------------------------
-      # Build + Release
-      #
-      # TAURI_SIGNING_PRIVATE_KEY:
-      #   Tauri Updater 私钥“内容”，不是你 Windows
-      #   本地电脑上的 key 文件路径。
-      #
-      # TAURI_SIGNING_PRIVATE_KEY_PASSWORD:
-      #   生成私钥时设置的密码。
-      #
-      # APPLE_SIGNING_IDENTITY:
-      #   暂未配置 Apple Developer Certificate 时，
-      #   macOS 使用 ad-hoc signing。
+      # Build + GitHub Release
       # --------------------------------------------------
       - name: Build and publish Tauri application
         uses: tauri-apps/tauri-action@v1
@@ -131,14 +109,12 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
 
-          # macOS 暂时使用 ad-hoc signing
+          # macOS 暂无正式 Apple 签名时使用 ad-hoc signing
           APPLE_SIGNING_IDENTITY: ${{ matrix.platform == 'macos-latest' && '-' || '' }}
 
-          # 构建失败时输出 Rust backtrace
           RUST_BACKTRACE: "1"
 
         with:
-          # 当前 push 的 tag，例如 v1.0.1
           tagName: ${{ github.ref_name }}
 
           releaseName: "LAN-POOL ${{ github.ref_name }}"
@@ -162,17 +138,12 @@ jobs:
           releaseDraft: false
           prerelease: false
 
-          # 自动生成并上传 latest.json
-          uploadUpdaterJson: true
+          # 自动生成 latest.json
+          includeUpdaterJson: true
 
-          # 上传 updater .sig 文件
-          uploadUpdaterSignatures: true
-
-          # Windows Updater 使用 NSIS setup.exe
+          # Windows updater 优先使用 NSIS
           updaterJsonPreferNsis: true
 
-          # 构建或上传偶发失败时重试
           retryAttempts: 2
 
-          # 每个平台自己的 build 参数
           args: ${{ matrix.args }}
