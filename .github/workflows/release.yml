@@ -97,6 +97,35 @@ jobs:
       - name: Tauri environment info
         run: npm run tauri info
 
+      - name: Validate Tauri signing private key
+        shell: pwsh
+        env:
+          SIGNING_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:SIGNING_KEY)) {
+            throw "TAURI_SIGNING_PRIVATE_KEY is empty"
+          }
+
+          $key = $env:SIGNING_KEY.Trim()
+
+          Write-Host "Signing key length: $($key.Length)"
+          Write-Host "Signing key length mod 4: $($key.Length % 4)"
+
+          try {
+            $decodedBytes = [System.Convert]::FromBase64String($key)
+          }
+          catch {
+            throw "TAURI_SIGNING_PRIVATE_KEY is not valid Base64. Check whether the GitHub Secret was truncated or contains extra characters."
+          }
+
+          $decoded = [System.Text.Encoding]::UTF8.GetString($decodedBytes)
+
+          if (-not $decoded.StartsWith("untrusted comment: rsign encrypted secret key")) {
+            throw "TAURI_SIGNING_PRIVATE_KEY decoded successfully, but it is not a Tauri encrypted updater private key."
+          }
+
+          Write-Host "TAURI_SIGNING_PRIVATE_KEY format: OK"  
+
       # --------------------------------------------------
       # Build + GitHub Release
       # --------------------------------------------------
