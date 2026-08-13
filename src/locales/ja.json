@@ -1,0 +1,58 @@
+{
+  "_comment": "日本語",
+  "ui": {
+    "please_select_path": "パスを選択してください",
+    "please_input_port": "ポート番号を入力してください",
+    "start_shared": "共有を開始",
+    "stop_shared": "共有を停止",
+    "port": "ポート",
+    "path": "パス",
+    "select": "選択",
+    "service_started": "サービス起動済み",
+    "service_stopped": "サービス停止済み",
+    "service_status": "サービス状況",
+    "share_url": "共有リンク",
+    "waiting_shared": "共有を準備中…",
+    "port_range": "ポート範囲：{{range}}",
+    "please_input_or_select_path": "パスを入力するか選択してください",
+    "share_qrcode_tip": "QRコードと共有リンクは、信頼できる相手のみに共有してください",
+    "upload_new_version": "新しいバージョンが利用可能です",
+    "upload_release_date": "リリース日",
+    "upload_fixed_bugs": "いくつかの不具合を修正しました",
+    "upload_downloading": "アップデートをダウンロード中...",
+    "upload_download_install": "今すぐダウンロードしてインストール",
+    "upload_ignore_version": "このバージョンを無視",
+    "upload_please_wait": "インストール中です。しばらくお待ちください..."
+  },
+  "config": {
+    "appTitle": "LanPool - LANファイル共有",
+    "shareListTitle": "LanPool - 共有ファイル一覧"
+  },
+  "errors": {
+    "ERR_GET_LOCAL_IP_FAILED": "ローカルIPアドレスを取得できません。ネットワーク接続を確認してください。",
+    "ERR_PORT_ALREADY_IN_USE": "起動に失敗しました：ポートが既に使用されています。",
+    "ERR_TCP_BIND_FAILED": "ネットワークバインドに失敗しました。管理者権限で実行するか、別のポートをお試しください。",
+    "UNKNOWN_ERROR": "不明なエラーが発生しました。再度お試しください。",
+    "ERR_SERVICE_NOT_RUNNING": "サービスが実行されていません"
+  },
+  "share": {
+    "error": {
+      "ERR_CONNECT_FAILED": "共有サービスに接続できません",
+      "ERR_READ_DIR_FAILED": "ディレクトリを読み込めません。接続や権限をご確認ください。"
+    },
+    "ui": {
+      "search_placeholder": "ファイル名を検索…",
+      "back_text": "戻る",
+      "no_match": "フォルダが空、または一致するファイルが見つかりません",
+      "file_name": "名前",
+      "file_size": "サイズ",
+      "file_action": "操作"
+    }
+  },
+  "tips": {
+    "dialog": {
+      "prompt": "お知らせ",
+      "minimize_first": "ウィンドウを閉じると、アプリケーションはシステムトレイに最小化されます。"
+    }
+  }
+}

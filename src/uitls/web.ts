@@ -1,0 +1,1 @@
+export const themeIsDarkMode = () => document.documentElement.classList.contains("dark");

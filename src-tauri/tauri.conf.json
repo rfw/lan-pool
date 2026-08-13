@@ -1,0 +1,62 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "LAN Pool",
+  "version": "../package.json",
+  "identifier": "com.zhimu.lanpool",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "url": "/",
+        "label": "main",
+        "title": "lan-pool",
+        "width": 600,
+        "height": 380,
+        "minWidth": 600,
+        "minHeight": 380,
+        "maxWidth": 600,
+        "maxHeight": 380,
+        "decorations": false,
+        "transparent": false,
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://www.google-analytics.com ipc.localhost:* tauri://localhost; style-src 'self' 'unsafe-inline';"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "appimage"],
+    "createUpdaterArtifacts": true,
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "licenseFile": "license/window-en.txt",
+    "windows": {
+      "nsis": {
+        "displayLanguageSelector": true,
+        "languages": ["English", "SimpChinese", "Japanese", "Korean", "French", "German"],
+        "installerIcon": "icons/installer.ico"
+      }
+    }
+  },
+  "plugins": {
+    "updater" : {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDY0NjdBMzMzNTBCNUZBNjAKUldSZytyVlFNNk5uWlBuN2VHTS9JVE9PbnpRTWl4UDk3andiYU1abzRDZy9rSk5IZzB0ZEcybHgK",
+      "endpoints": [
+        "https://raw.githubusercontent.com/rfw/lan-pool/refs/heads/main/update.json"
+      ],
+      "dialog": false
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+    "_comment": "法语",
+  "ui": {
+    "please_select_path": "Sélectionnez un chemin",
+    "please_input_port": "Saisissez un numéro de port",
+    "start_shared": "Démarrer le partage",
+    "stop_shared": "Arrêter le partage",
+    "port": "Port",
+    "path": "Chemin",
+    "select": "Sélectionner",
+    "service_started": "Service démarré",
+    "service_stopped": "Service arrêté",
+    "service_status": "État du service",
+    "share_url": "Lien de partage",
+    "waiting_shared": "Préparation du partage…",
+    "port_range": "Plage de ports : {{range}}",
+    "please_input_or_select_path": "Saisissez ou sélectionnez un chemin",
+    "share_qrcode_tip": "Veuillez partager le QR code et le lien uniquement avec des personnes de confiance",
+    "upload_new_version": "Nouvelle version disponible",
+    "upload_release_date": "Date de publication",
+    "upload_fixed_bugs": "Certains bugs ont été corrigés",
+    "upload_downloading": "Téléchargement de la mise à jour...",
+    "upload_download_install": "Télécharger et installer maintenant",
+    "upload_ignore_version": "Ignorer cette version",
+    "upload_please_wait": "Installation en cours, veuillez patienter..."
+  },
+  "config": {
+    "appTitle": "LanPool - Partage de fichiers LAN",
+    "shareListTitle": "LanPool - Liste des fichiers partagés"
+  },
+  "errors": {
+    "ERR_GET_LOCAL_IP_FAILED": "Impossible d’obtenir l’adresse IP locale. Vérifiez votre connexion réseau.",
+    "ERR_PORT_ALREADY_IN_USE": "Échec du démarrage : le port est déjà utilisé.",
+    "ERR_TCP_BIND_FAILED": "Échec de la liaison réseau. Essayez en mode administrateur ou changez de port.",
+    "UNKNOWN_ERROR": "Une erreur inconnue est survenue. Veuillez réessayer.",
+    "ERR_SERVICE_NOT_RUNNING": "Le service n’est pas en cours d’exécution"
+  },
+  "share": {
+    "error": {
+      "ERR_CONNECT_FAILED": "Impossible de se connecter au service de partage",
+      "ERR_READ_DIR_FAILED": "Impossible de lire le répertoire. Vérifiez la connexion ou les permissions."
+    },
+    "ui": {
+      "search_placeholder": "Rechercher un fichier…",
+      "back_text": "Retour",
+      "no_match": "Ce dossier est vide ou aucun fichier correspondant n’a été trouvé",
+      "file_name": "Nom",
+      "file_size": "Taille",
+      "file_action": "Action"
+    }
+  },
+  "tips": {
+    "dialog": {
+      "prompt": "Message",
+      "minimize_first": "Après la fermeture de la fenêtre, l'application sera réduite dans la zone de notification."
+    }
+  }
+}

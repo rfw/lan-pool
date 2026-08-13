@@ -1,0 +1,8 @@
+// errorCodes.ts
+export const SERVER_ERRORS: Record<string, string> = {
+  ERR_GET_LOCAL_IP_FAILED: "errors.ERR_GET_LOCAL_IP_FAILED",
+  ERR_PORT_ALREADY_IN_USE: "errors.ERR_PORT_ALREADY_IN_USE",
+  ERR_TCP_BIND_FAILED: "errors.ERR_TCP_BIND_FAILED",
+  UNKNOWN_ERROR: "errors.UNKNOWN_ERROR",
+  ERR_SERVICE_NOT_RUNNING: "errors.ERR_SERVICE_NOT_RUNNING",
+} as const;

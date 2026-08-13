@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <style>
+      :root {
+          --bg-color: #fff;
+          --bg-progress: #bfbfbf;
+          --progress-color: #000;
+      }
+      @media (prefers-color-scheme: dark) {
+          :root {
+              --bg-color: #171717FF;
+              --bg-progress: #686868;
+              --progress-color: #E5E5E5FF;
+          }
+      }
+
+      body {
+          margin: 0;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          height: 100vh;
+          background: var(--bg-color);
+          font-family: sans-serif;
+      }
+
+      .loader {
+          height: 4px;
+          width: 100px;
+          --c:no-repeat linear-gradient(var(--progress-color) 0 0);
+          background: var(--c),var(--c),var(--bg-progress);
+          background-size: 60% 100%;
+          animation: l16 3s infinite;
+      }
+      @keyframes l16 {
+          0%   {background-position:-150% 0,-150% 0}
+          66%  {background-position: 250% 0,-150% 0}
+          100% {background-position: 250% 0, 250% 0}
+      }
+  </style>
+</head>
+<body>
+  <span class="loader"></span>
+</body>
+</html>

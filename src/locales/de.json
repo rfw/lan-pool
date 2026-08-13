@@ -1,0 +1,58 @@
+{
+  "_comment": "德语",
+  "ui": {
+    "please_select_path": "Bitte wählen Sie einen Pfad",
+    "please_input_port": "Bitte geben Sie eine Portnummer ein",
+    "start_shared": "Freigabe starten",
+    "stop_shared": "Freigabe stoppen",
+    "port": "Port",
+    "path": "Pfad",
+    "select": "Auswählen",
+    "service_started": "Dienst gestartet",
+    "service_stopped": "Dienst gestoppt",
+    "service_status": "Dienststatus",
+    "share_url": "Freigabelink",
+    "waiting_shared": "Freigabe wird vorbereitet…",
+    "port_range": "Portbereich: {{range}}",
+    "please_input_or_select_path": "Geben Sie einen Pfad ein oder wählen Sie einen aus",
+    "share_qrcode_tip": "Teilen Sie den QR-Code und den Freigabelink nur mit vertrauenswürdigen Personen",
+    "upload_new_version": "Neue Version gefunden",
+    "upload_release_date": "Veröffentlichungsdatum",
+    "upload_fixed_bugs": "Einige Fehler wurden behoben",
+    "upload_downloading": "Update wird heruntergeladen...",
+    "upload_download_install": "Jetzt herunterladen und installieren",
+    "upload_ignore_version": "Diese Version ignorieren",
+    "upload_please_wait": "Installation läuft, bitte warten..."
+  },
+  "config": {
+    "appTitle": "LanPool - LAN-Dateifreigabe",
+    "shareListTitle": "LanPool - Freigegebene Dateien"
+  },
+  "errors": {
+    "ERR_GET_LOCAL_IP_FAILED": "Lokale IP-Adresse konnte nicht ermittelt werden. Bitte prüfen Sie Ihre Netzwerkverbindung.",
+    "ERR_PORT_ALREADY_IN_USE": "Start fehlgeschlagen: Port wird bereits verwendet.",
+    "ERR_TCP_BIND_FAILED": "Netzwerkbindung fehlgeschlagen. Bitte als Administrator ausführen oder einen anderen Port wählen.",
+    "UNKNOWN_ERROR": "Ein unbekannter Fehler ist aufgetreten. Bitte erneut versuchen.",
+    "ERR_SERVICE_NOT_RUNNING": "Dienst läuft nicht"
+  },
+  "share": {
+    "error": {
+      "ERR_CONNECT_FAILED": "Verbindung zum Freigabedienst fehlgeschlagen",
+      "ERR_READ_DIR_FAILED": "Verzeichnis kann nicht gelesen werden. Bitte Verbindung oder Berechtigungen prüfen."
+    },
+    "ui": {
+      "search_placeholder": "Datei suchen…",
+      "back_text": "Zurück",
+      "no_match": "Ordner ist leer oder keine passenden Dateien gefunden",
+      "file_name": "Name",
+      "file_size": "Größe",
+      "file_action": "Aktion"
+    }
+  },
+  "tips": {
+    "dialog": {
+      "prompt": "Hinweis",
+      "minimize_first": "Nach dem Schließen des Fensters wird die Anwendung in die Taskleiste minimiert."
+    }
+  }
+}

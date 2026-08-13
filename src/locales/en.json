@@ -1,0 +1,58 @@
+{
+  "_comment": "英文",
+  "ui": {
+    "please_select_path": "Please select a path",
+    "please_input_port": "Enter a port number",
+    "start_shared": "Start Sharing",
+    "stop_shared": "Stop Sharing",
+    "port": "Port",
+    "path": "Path",
+    "select": "Select",
+    "service_started": "Service Running",
+    "service_stopped": "Service Stopped",
+    "service_status": "Service Status",
+    "share_url": "Share Link",
+    "waiting_shared": "Preparing to share…",
+    "port_range": "Port range: {{range}}",
+    "please_input_or_select_path": "Enter or select a path",
+    "share_qrcode_tip": "Only share the QR code and link with people you trust",
+    "upload_new_version": "New version available",
+    "upload_release_date": "Release date",
+    "upload_fixed_bugs": "Some bugs have been fixed",
+    "upload_downloading": "Downloading update...",
+    "upload_download_install": "Download and install now",
+    "upload_ignore_version": "Ignore this version",
+    "upload_please_wait": "Installing, please wait..."
+  },
+  "config": {
+    "appTitle": "LanPool - LAN File Sharing",
+    "shareListTitle": "LanPool - Shared Files List"
+  },
+  "errors": {
+    "ERR_GET_LOCAL_IP_FAILED": "Unable to retrieve local IP address. Please check your network connection.",
+    "ERR_PORT_ALREADY_IN_USE": "Failed to start: The port is already in use.",
+    "ERR_TCP_BIND_FAILED": "Network binding failed. Try running as administrator or use a different port.",
+    "UNKNOWN_ERROR": "An unknown error occurred. Please try again.",
+    "ERR_SERVICE_NOT_RUNNING": "Service is not running"
+  },
+  "share": {
+    "error": {
+      "ERR_CONNECT_FAILED": "Failed to connect to the sharing service",
+      "ERR_READ_DIR_FAILED": "Unable to read the directory. Check the connection or permissions."
+    },
+    "ui": {
+      "search_placeholder": "Search files…",
+      "back_text": "Back",
+      "no_match": "This folder is empty or no matching files were found",
+      "file_name": "Name",
+      "file_size": "Size",
+      "file_action": "Action"
+    }
+  },
+  "tips": {
+    "dialog": {
+      "prompt": "Prompt",
+      "minimize_first": "After closing the window, the application will be minimized to the system tray."
+    }
+  }
+}
