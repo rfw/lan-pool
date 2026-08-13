@@ -4,8 +4,8 @@
   "pub_date": "2026-08-012T01:25:05Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSZytyVlFNNk5uWkcvZVM2eFBpYWNudG1ZZFBRL1FXK2ZVZEhGVXNzZlFQM2tWaDV6NVl4dzlJWVRQNGtjQlRQYkNxM25UMkEwcVBQWUhBQWRRUzM0d3JKMksvME9lOFFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzg2NTkyNTM0CWZpbGU6TEFOIFBvb2xfMS4wLjBfeDY0LXNldHVwLmV4ZQpEUVRXQjlXK1A1UTlXbDgwVVBQVHd3UEdTd3RJSlY0WjZ0cGFkemZwZytZczY1aEQ1NDJmNmh6NENubnl2b2xyMkxlVzRWT0NKRk8wbEhPZ3dlQUdEUT09Cg==",
-      "url": "https://github.com/lan-pool-site/lan-pool/releases/download/1.0.0/LAN.Pool_1.0.0_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSZytyVlFNNk5uWkZ0NjVtN1lwYVRWUXhUTC94RWwvUEpBZWIxaEtGcStiZjFyWE5pWDJFTlNnb3hWdlJaOXhwL2xzOVoxU1J2Z0tNR0s5YmNSdE1zbDFUeEFOakkrQWcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzg2NTkzNjA3CWZpbGU6TEFOIFBvb2xfMS4wLjBfeDY0LXNldHVwLmV4ZQpxQTVxSUwxeEhOdFVrU1R0VHBNZFA0ZWh1R3FBdi9NUFVKUG1sSVlnSlhRNm4wL1BCY3N5dTFITllxNHpySkpCL2FtNWNuejZVb1A1em0yY0xVdGtBdz09Cg==",
+      "url": "https://github.com/rfw/lan-pool/releases/download/1.0.0/LAN.Pool_1.0.0_x64-setup.exe"
     }
   }
 }
