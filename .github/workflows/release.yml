@@ -1,0 +1,148 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+  # 允许在 GitHub Actions 页面手动执行
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build ${{ matrix.name }}
+
+    strategy:
+      fail-fast: false
+
+      matrix:
+        include:
+          # Windows x64
+          - name: Windows x64
+            platform: windows-latest
+            target: ""
+            args: "--bundles nsis"
+
+          # macOS Apple Silicon
+          - name: macOS ARM64
+            platform: macos-latest
+            target: aarch64-apple-darwin
+            args: "--target aarch64-apple-darwin --bundles dmg"
+
+          # macOS Intel
+          - name: macOS x64
+            platform: macos-latest
+            target: x86_64-apple-darwin
+            args: "--target x86_64-apple-darwin --bundles dmg"
+
+          # Linux x64
+          - name: Linux x64
+            platform: ubuntu-22.04
+            target: ""
+            args: "--bundles deb,appimage"
+
+    runs-on: ${{ matrix.platform }}
+
+    steps:
+      # --------------------------------------------------
+      # Checkout
+      # --------------------------------------------------
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # --------------------------------------------------
+      # Linux dependencies
+      # --------------------------------------------------
+      - name: Install Linux dependencies
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libappindicator3-dev \
+            librsvg2-dev \
+            patchelf
+
+      # --------------------------------------------------
+      # Node.js
+      # --------------------------------------------------
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      # --------------------------------------------------
+      # Rust
+      # --------------------------------------------------
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      # --------------------------------------------------
+      # Rust cache
+      # --------------------------------------------------
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+
+      # --------------------------------------------------
+      # Frontend dependencies
+      # --------------------------------------------------
+      - name: Install frontend dependencies
+        run: npm ci
+
+      # --------------------------------------------------
+      # Build + GitHub Release + Updater artifacts
+      # --------------------------------------------------
+      - name: Build and publish Tauri application
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+          # Tauri Updater signing
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+
+        with:
+          tagName: ${{ github.ref_name }}
+
+          releaseName: "LAN-POOL ${{ github.ref_name }}"
+
+          releaseBody: |
+            ## LAN-POOL ${{ github.ref_name }}
+
+            Download the appropriate installer for your operating system below.
+
+            ### Windows
+            - Windows x64: NSIS installer
+
+            ### macOS
+            - Apple Silicon: ARM64
+            - Intel Mac: x64
+
+            ### Linux
+            - Debian / Ubuntu: `.deb`
+            - Other distributions: `.AppImage`
+
+          releaseDraft: false
+          prerelease: false
+
+          # 自动产生 updater 使用的 latest.json
+          uploadUpdaterJson: true
+
+          # 上传 updater 的 .sig 文件
+          uploadUpdaterSignatures: true
+
+          # Windows updater 优先使用 NSIS
+          updaterJsonPreferNsis: true
+
+          # 网络或 GitHub 上传偶发失败时重试
+          retryAttempts: 2
+
+          args: ${{ matrix.args }}
