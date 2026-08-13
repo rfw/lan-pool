@@ -54,7 +54,7 @@
     "updater" : {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDY0NjdBMzMzNTBCNUZBNjAKUldSZytyVlFNNk5uWlBuN2VHTS9JVE9PbnpRTWl4UDk3andiYU1abzRDZy9rSk5IZzB0ZEcybHgK",
       "endpoints": [
-        "https://raw.githubusercontent.com/rfw/lan-pool/refs/heads/main/update.json"
+        "https://github.com/rfw/lan-pool/releases/latest/download/latest.json"
       ],
       "dialog": false
     }
