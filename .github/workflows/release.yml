@@ -21,20 +21,20 @@ jobs:
             platform: windows-latest
             args: "--bundles nsis --verbose"
 
-          # Linux x64
-          - name: Linux x64
-            platform: ubuntu-22.04
-            args: "--bundles deb,appimage --verbose"
-
-          # macOS Apple Silicon
-          - name: macOS ARM64
-            platform: macos-latest
-            args: "--target aarch64-apple-darwin --bundles dmg --verbose"
-
-          # macOS Intel
-          - name: macOS x64
-            platform: macos-latest
-            args: "--target x86_64-apple-darwin --bundles dmg --verbose"
+#          # Linux x64
+#          - name: Linux x64
+#            platform: ubuntu-22.04
+#            args: "--bundles deb,appimage --verbose"
+#
+#          # macOS Apple Silicon
+#          - name: macOS ARM64
+#            platform: macos-latest
+#            args: "--target aarch64-apple-darwin --bundles dmg --verbose"
+#
+#          # macOS Intel
+#          - name: macOS x64
+#            platform: macos-latest
+#            args: "--target x86_64-apple-darwin --bundles dmg --verbose"
 
     runs-on: ${{ matrix.platform }}
 
